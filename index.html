@@ -14,11 +14,12 @@
    PICTURE: 실제 지도 위 문서별 물길 레이어
    COLOUR and TYPE: 흰 바탕, 짙은 먹색, 문서마다 한 색, 나주호→수돗물은 보라. Noto Sans KR
    LAYOUT: 위에 제목·문서 단추, 지도 크게, 아래 문서 카드와 주의 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#14181b);--card:light-dark(#ffffff,#1d2327);--ink:light-dark(#17222a,#e8ecee);--mute:light-dark(#5a6670,#9aa6ae);--line:light-dark(#dde2e0,#2c353b);--c22:#8c8680;--c234:#d9801a;--c2311:#4f6b7a;--c26:#c92a6b;--pur:#5b47b0}
+:root{color-scheme:light;--bg:light-dark(#f6f7f5,#14181b);--card:light-dark(#ffffff,#1d2327);--ink:light-dark(#17222a,#e8ecee);--mute:light-dark(#5a6670,#9aa6ae);--line:light-dark(#dde2e0,#2c353b);--c22:#8c8680;--c234:#d9801a;--c2311:#4f6b7a;--c26:#c92a6b;--pur:#5b47b0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nlogo{background:rgba(255,255,255,.9);padding:5px 8px;border-radius:6px;line-height:0;box-shadow:0 1px 3px rgba(0,0,0,.15)}.nlogo img{height:22px;width:auto;display:block}@media(max-width:600px){.nlogo img{height:16px}}
 </style>
 </head>
 <body>
@@ -85,17 +86,14 @@ dt{color:var(--mute)}dd{margin:0}
 <aside class="card">
 <h2>읽는 법</h2>
 <ul class="legend">
-<li><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="4"/></svg>문서 그림을 따라 옮긴 관로(개략)</li>
-<li><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="3" stroke-dasharray="7 5"/></svg>점선: 2022 보고서의 예시, 2026 평면도 ②(원본이 점선)</li>
-<li><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#1fa3e0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9"/></svg>하늘색 물방울 점선: 관로 없이 지석천으로 흘려보내는 구간(계획에 담긴 경우)</li>
+<li><span style="display:flex;flex-wrap:wrap;gap:4px 12px"><span style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#8c8680" stroke-width="4"/></svg>2022 보고서</span><span style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#d9801a" stroke-width="4"/></svg>2023 가뭄대책</span><span style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#4f6b7a" stroke-width="4"/></svg>2023 확정계획</span><span style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#c92a6b" stroke-width="4"/></svg>2026 평면도</span></span></li>
+<li><svg width="34" height="8"><line x1="2" y1="4" x2="32" y2="4" stroke="#1fa3e0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 9"/></svg>관로 없이 지석천으로 흘려보내는 구간</li>
 <li><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#2a6fb0" stroke-width="3"/></svg>농업용 간선수로(2026 계획평면도, 개략)</li>
-<li><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#5b47b0" stroke-width="4" stroke-dasharray="7 5"/></svg>덕남정수장 → 반도체 산단 공급 계획(노선 미공개, 모두 겹치기에만)</li>
+<li><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="#5b47b0" stroke-width="4" stroke-dasharray="7 5"/></svg>덕남정수장 → 반도체 산단 공급 예상</li>
 <li><svg width="34" height="12"><rect x="2" y="1" width="30" height="10" fill="#7cc36e" fill-opacity=".4" stroke="#3f8f3a"/></svg>2023 그림의 말단 수혜구역 표시 범위</li>
 <li><svg width="34" height="12"><circle cx="17" cy="6" r="5" fill="#fff" stroke="#17222a" stroke-width="2"/></svg>위치(이름표 옆 '근사'는 추정 위치)</li>
 </ul>
 <p class="note">선은 문서 그림을 실제 지도에 옮긴 개략 경로다. 실제 노선과 1km 안팎 다를 수 있다.</p>
-<p class="note">2023 가뭄대책 그림의 극한 가뭄 경로는 나주댐에서 지석천으로 물을 흘려보낸 뒤, 남평 부근 하천수 취수지점에서 다시 퍼 올려 덕남정수장으로 보낸다. 지석천 구간은 관로가 아니라 강이다.</p>
-<p class="note">'근사'가 붙은 위치와 반도체 산단 후보지 원은 대략적인 위치다. 초록 수혜구역은 그림에 칠해진 범위로, 실제 1,790ha보다 넓다.</p>
 <p class="src">바탕 지도 © OpenStreetMap contributors · 위성 Esri, Maxar, Earthstar Geographics</p>
 </aside>
 </section>
@@ -108,6 +106,7 @@ const C={d22:'#8c8680',d234:'#d9801a',d2311:'#4f6b7a',d26:'#c92a6b',pur:'#5b47b0
 const P={juk:[34.9733,126.6247],seung:[35.0653,126.7663],song:[34.96447,126.80197],lake:[34.9415,126.8574],laketip:[34.96025,126.83029],dam:[34.95856,126.86411],dn:[35.0955,126.8956],fab:[35.1395,126.8108],tc:R.tochul,tcs:R.tochul_sinbuk,junc:R.outlet[R.outlet.length-1]};
 const map=L.map('map',{zoomSnap:.25,attributionControl:true,scrollWheelZoom:false}).fitBounds([[34.895,126.6],[35.105,126.97]]);
 map.attributionControl.setPrefix('');
+const NLogo=L.Control.extend({options:{position:'bottomleft'},onAdd(){const d=L.DomUtil.create('div','nlogo');d.innerHTML='<img src="https://nambujournal.org/wp-content/uploads/2026/08/nambujournal-wordmark-2.png" alt="남부저널" onerror="this.parentNode.style.display=\'none\'">';return d}});new NLogo().addTo(map);
 const B=[[35.17381,126.5625],[34.84988,127.00195]];
 const B2=[[35.24562,126.5625],[34.66936,127.35352]];map.createPane('bp').style.zIndex=150;map.createPane('pp').style.zIndex=450;map.setMaxBounds(B2);const fz=()=>{const z=map.getBoundsZoom(B2,true)-0.5;map.setMinZoom(z);if(map.getZoom()<z)map.setZoom(z)};fz();map.on('resize',fz);
 const base={map:L.layerGroup([L.imageOverlay('base_wide.jpg',B2,{pane:'bp',attribution:'© OpenStreetMap contributors'}),L.imageOverlay('base.jpg',B,{pane:'bp'})]),sat:L.imageOverlay('sat_wide.jpg',B2,{pane:'bp',attribution:'Esri, Maxar, Earthstar Geographics'})};
@@ -126,7 +125,7 @@ const SKY='#1fa3e0';function riv(){return L.polyline(R.jiseok,{color:SKY,weight:
 function canals(){const o=[L.polyline(R.lakein,{color:CAN,weight:3,opacity:.9}).bindTooltip('나주호 → 간선 (평면도 파란 선)',{sticky:true,className:'lb'})];for(const [n,ll] of Object.entries(R.canals)){const l=L.polyline(ll,{color:CAN,weight:3,opacity:.9});l.bindTooltip(n,{sticky:true,className:'lb'});o.push(l);o.push(L.tooltip({permanent:true,direction:'center',className:'lb'}).setLatLng(ll[Math.floor(ll.length/2)]).setContent(n))}return o}
 const LY={
 d22:()=>[line(R.r22,C.d22,{dash:1,w:4}),dot(P.song,'송현제 펌프장(근사)',{dir:'left'}),tag([35.03,126.70],'죽산보·송현제 관수로 L=20.5km, D2.5m×3',C.d22),tag(P.juk,'죽산보 펌프장 Q=10㎥/s',C.d22,'bottom')],
-d234:()=>[L.polygon(R.area23,{color:'#3f8f3a',weight:1,fillColor:'#7cc36e',fillOpacity:.28}).bindTooltip('말단 수혜구역 1,790ha (그림 표시 범위)',{sticky:true,className:'lb'}),line(R.r23,C.d234),line(R.r23pipe,C.d234),riv(),tag(R.jiseok[Math.floor(R.jiseok.length*0.62)],'지석천으로 흘려보냄',SKY,'right'),dot(R.p23.intake,'영산강 양수장 Q=2.5㎥/s',{dir:'top'}),dot(R.p23.tochul,'토출조 (1단계 끝, 세지면)',{dir:'left'}),dot(P.song,'송현제 양수장 Q=2.5㎥/s',{dir:'left'}),dot(R.p23.take,'하천수 취수지점(근사)',{dir:'left'}),tag([34.95,126.69],'1단계 13.3km → 말단 수혜구역 1,790ha',C.d234,'left'),tag([34.93,126.79],'2단계 11.3km + 2.5km → 나주호',C.d234,'bottom'),tag([35.0,126.86],'극한 가뭄: 지석천 방류(12km) → 덕남정수장',C.d234,'left')],
+d234:()=>[L.polygon(R.area23,{color:'#3f8f3a',weight:1,fillColor:'#7cc36e',fillOpacity:.28}).bindTooltip('말단 수혜구역 1,790ha (그림 표시 범위)',{sticky:true,className:'lb'}),line(R.r23,C.d234),line(R.r23pipe,C.d234),riv(),tag(R.jiseok[Math.floor(R.jiseok.length*0.62)],'지석천으로 흘려보냄',SKY,'right'),dot(R.p23.intake,'영산강 양수장 Q=2.5㎥/s',{dir:'top'}),dot(R.p23.tochul,'토출수조 (1단계 끝, 세지면)',{dir:'left'}),dot(P.song,'송현제 양수장 Q=2.5㎥/s',{dir:'left'}),dot(R.p23.take,'하천수 취수지점(근사)',{dir:'left'}),tag([34.95,126.69],'1단계 13.3km → 말단 수혜구역 1,790ha',C.d234,'left'),tag([34.93,126.79],'2단계 11.3km + 2.5km → 나주호',C.d234,'bottom'),tag([35.0,126.86],'극한 가뭄: 지석천 방류(12km) → 덕남정수장',C.d234,'left')],
 d2311:()=>[line(R.r23,C.d2311),line(R.r23pipe,C.d2311),riv(),dot(R.p23.take,'하천수 취수지점(근사)',{dir:'left'}),tag([34.95,126.69],'영산강(죽산보) → 농업용저수지(나주호)',C.d2311,'left'),tag([35.0,126.86],'나주호 → 수도(덕남정수장)',C.d2311,'left')],
 d26:()=>[...canals(),line(R.r26b,C.d26,{dash:1,w:4}),line(R.r26a,C.d26),L.tooltip({permanent:true,direction:'center',className:'num'}).setLatLng(R.r26a[39]).setContent('①'),L.tooltip({permanent:true,direction:'center',className:'num'}).setLatLng(R.r26b[49]).setContent('②'),dot(P.song,'송현저수지(근사)',{dir:'bottom'}),dot(P.tc,'토출수조(근사)',{dir:'top'}),dot(P.tcs,'신북 쪽 토출수조(근사)',{dir:'right'}),tag([34.9578,126.7384],'① 대체시설 \'반도체용수\'',C.d26,'top'),tag([34.9314,126.7300],'② 보강시설 \'신북농업용수\'',C.d26,'right'),tag([35.06,126.84],'나주호 → 산단: 문서에 선 없음',C.d26)]
 };
@@ -136,20 +135,20 @@ d22:{h:'2022 국가물관리위원회 「영산강·섬진강·제주권 유역�
 ['경로','{d22}죽산보 펌프장(Q=10㎥/s)\n{d22}→ 죽산보·송현제 관수로 연결(L=20.5km, D=2.5m×3ea)\n{d22}→ 송현제 펌프장(Q=10㎥/s)\n{d22}→ 송현제·나주호 관수로 연결(L=2.3km, D=2.5m×3ea)\n{d22}→ 나주호(유효저수량 10,654만톤)'],
 ['설명','"장기 가뭄에도 식량자원을 확보하고 국가안보를 지킬 수 있는 대책방안 수립", "담수호를 활용한 나주호 극한가뭄 극복방안(예시)" (3부 118쪽)']]},
 d234:{h:'2023 국가물관리위원회 「농업용수 중장기 가뭄대책」',dl:[
-['선','"죽산보-나주호 농업‧생활용수 연계방안" (6쪽 그림). 1단계 남쪽 구간은 2026 평면도 ②, 2단계 구간은 봉황간선 노선에 맞춤(추정)'],
-['경로','{d234}1단계: 영산강 양수장(Q=2.5㎥/s) → 송수관로 13.3km → 세지면 토출조 → 간선수로 → 말단 수혜구역 1,790ha\n{d234}2단계: 토출조 → 11.3km → 송현제 양수장(Q=2.5㎥/s) → 2.5km → 나주호\n{d234}극한 가뭄 시: 나주호 → 지석천 방류(12km) → 하천수 취수지점 → 덕남정수장'],
+['선','"죽산보-나주호 농업‧생활용수 연계방안" (6쪽 그림).'],
+['경로','{d234}1단계: 영산강 양수장(Q=2.5㎥/s) → 송수관로 13.3km → 세지면 토출수조 → 간선수로 → 말단 수혜구역 1,790ha\n{d234}2단계: 토출수조 → 11.3km → 송현제 양수장(Q=2.5㎥/s) → 2.5km → 나주호\n{d234}극한 가뭄 시: 나주호 → 지석천 방류(12km) → 하천수 취수지점 → 덕남정수장'],
 ['설명','"죽산보 물을 나주호 말단 수혜구역에 직접 공급하여 농업용수 부족을 해소하고 극한 가뭄시 광주지역 생활용수로 연계활용을 검토한다." (6쪽)']]},
 d2311:{h:'2023 영산강·섬진강유역물관리위원회 「제1차 영산강·섬진강·제주권 유역물관리종합계획(2021~2030)」',dl:[
-['선','경로 그림 없음. 같은 해 4월 국가물관리위 연계방안 그림(죽산보-나주호-덕남정수장)의 경로로 표시. 지석천 방류도 4월 그림 기준이고, 151쪽에 \'지석천\' 문구는 없음 (151쪽)'],
+['선','죽산보-나주호-덕남정수장 경로(151쪽)'],
 ['경로','{d2311}"영산강(죽산보)-농업용저수지(나주호)-수도(덕남정수장) 연계"'],
 ['설명','"극한 가뭄 대비 용수공급 안정성 확보 방안 마련", "주요 댐에서 동시에 과거 최대 가뭄이 발생하더라도 생공용수 공급에 차질이 없도록 용수공급 대책 추진" (151쪽 추진과제 2-③-④)']]},
 d26:{h:'2026 한국농어촌공사 「영산강 신북지구·나주호 대체용수 공급시설 계획평면도」',dl:[
 ['선','"영산강 대체 공급 대상 지역, 취수 지점과 계획량" (정보공개 회신 붙임1)'],
-['경로','{d26}① 죽산보 옆 신규양수장 → 송현저수지 옆 → 나주호 아래 토출수조(금천·봉황간선 시작점). 이름표 \'대체시설 반도체용수\'\n{d26}② 같은 양수장 → 남쪽 토출수조(공산·신북간선 갈림점). 이름표 \'보강시설 신북농업용수\'\n{d26}양수장: ① Q=9.0㎥/s ② Q=2.5㎥/s (어느 선과 짝인지 확인 전)'],
+['경로','{d26}① 대체시설 반도체용수: 죽산보 옆 신규양수장(Q=9.0㎥/s) → 송현저수지 옆 → 나주호 아래 토출수조(금천·봉황간선 시작점)\n{d26}② 보강시설 신북농업용수: 같은 양수장(Q=2.5㎥/s) → 남쪽 토출수조(공산·신북간선 갈림점)'],
 ['설명','"현재 기본구상 단계로 세부적으로 확정된 계획이 없음" (농어촌공사 정보공개 회신)']]},
 all:{h:'네 문서 겹쳐 보기',dl:[
 ['선','네 문서의 선을 한 지도에 겹침'],
-['경로','{d22}2022 보고서: 죽산보 → 송현제 → 나주호\n{d234}2023 가뭄대책: 영산포 양수장 → 세지 토출조 → 송현제 → 나주호\n{d234}2023 가뭄대책(극한 가뭄 시): 나주호 → 지석천 → 덕남정수장\n{d2311}2023 확정계획: 죽산보–나주호–덕남정수장 연계\n{d26}2026 평면도: 죽산보 → 토출수조 두 곳'],
+['경로','{d22}2022 보고서: 죽산보 → 송현제 → 나주호\n{d234}2023 가뭄대책: 영산포 양수장 → 세지 토출수조 → 송현제 → 나주호\n{d234}2023 가뭄대책(극한 가뭄 시): 나주호 → 지석천 → 덕남정수장\n{d2311}2023 확정계획: 죽산보–나주호–덕남정수장 연계\n{d26}2026 평면도: 죽산보 → 토출수조 두 곳'],
 ['설명','목적이 식량자원·국가안보(2022) → 가뭄 때 광주 수돗물(2023 가뭄대책) → 가뭄 대비 생활·공업용수(2023 확정계획) → \'반도체용수\' 이름표(2026)로 바뀌었다.']]}
 };
 const docs={};for(const k in LY)docs[k]=L.layerGroup();
